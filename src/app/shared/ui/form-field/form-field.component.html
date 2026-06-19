@@ -2,16 +2,13 @@
   <label class="field__label" [for]="controlName()">{{ label() }}</label>
 
   @if (kind() === 'select') {
-    <div class="field__control field__control--select">
-      <select [id]="controlName()" [formControlName]="controlName()">
-        @if (placeholder()) {
-          <option value="">{{ placeholder() }}</option>
-        }
-        @for (option of options(); track option) {
-          <option [value]="option">{{ option }}</option>
-        }
-      </select>
-    </div>
+    <app-select-field
+      [id]="controlName()"
+      [formControlName]="controlName()"
+      [options]="selectOptions()"
+      [placeholder]="placeholder() || 'Selecciona una opción'"
+      [searchable]="true"
+    />
   } @else if (kind() === 'phone') {
     <div class="field__control field__control--phone">
       <span class="field__flag" aria-hidden="true">🇵🇦</span>

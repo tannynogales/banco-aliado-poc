@@ -1,0 +1,78 @@
+<div class="select-field" [class.select-field--open]="isOpen()">
+  <button
+    #triggerButton
+    type="button"
+    class="select-field__trigger"
+    [class.select-field__trigger--invalid]="invalid()"
+    [class.select-field__trigger--open]="isOpen()"
+    [disabled]="isDisabled()"
+    [id]="id()"
+    [attr.aria-controls]="panelId()"
+    [attr.aria-describedby]="ariaDescribedBy()"
+    [attr.aria-expanded]="isOpen()"
+    [attr.aria-invalid]="invalid() ? 'true' : null"
+    [attr.aria-label]="ariaLabel()"
+    aria-haspopup="listbox"
+    (click)="togglePanel()"
+    (keydown)="handleTriggerKeydown($event)"
+  >
+    <span class="select-field__value" [class.select-field__value--placeholder]="isShowingPlaceholder()">
+      {{ selectedLabel() }}
+    </span>
+    <span class="select-field__chevron" aria-hidden="true"></span>
+  </button>
+
+  @if (isOpen()) {
+    <div
+      #panelElement
+      class="select-field__panel"
+      [class.select-field__panel--searchable]="shouldShowSearch()"
+      (keydown)="handlePanelKeydown($event)"
+    >
+      @if (shouldShowSearch()) {
+        <label class="select-field__search">
+          <span class="select-field__search-icon" aria-hidden="true"></span>
+          <input
+            #searchInput
+            type="search"
+            autocomplete="off"
+            [attr.aria-label]="searchPlaceholder()"
+            [placeholder]="searchPlaceholder()"
+            [value]="searchQuery()"
+            (input)="handleSearchInput($event)"
+          />
+        </label>
+      }
+
+      <div
+        class="select-field__list"
+        [id]="panelId()"
+        role="listbox"
+        [attr.aria-labelledby]="id()"
+      >
+        @for (option of filteredOptions(); track option.value) {
+          <button
+            type="button"
+            class="select-field__option"
+            [class.select-field__option--active]="isOptionSelected(option)"
+            [disabled]="option.disabled"
+            [attr.aria-selected]="isOptionSelected(option)"
+            [attr.data-select-field-value]="option.value"
+            role="option"
+            (click)="selectOption(option)"
+          >
+            <span class="select-field__option-label">{{ option.label }}</span>
+
+            @if (isOptionSelected(option)) {
+              <span class="select-field__check" aria-hidden="true"></span>
+            }
+          </button>
+        } @empty {
+          <div class="select-field__empty" role="status">
+            {{ emptyLabel() }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

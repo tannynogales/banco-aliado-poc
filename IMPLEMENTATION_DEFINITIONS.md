@@ -193,6 +193,7 @@ La implementacion inicial modela el sistema visual y pantallas representativas n
 - `PrimaryButtonComponent`: CTA pill.
 - `TextBlockComponent`: bloque titulo + subtitulo con alineacion izquierda/centrada.
 - `FormFieldComponent`: label + input/select/phone variants.
+- `SelectFieldComponent`: select custom portado/adaptado desde `neges-backffice` (`shared/ui/select-field`) como componente standalone y `ControlValueAccessor`; se adapto para no depender de `@angular/cdk`, Bootstrap ni aliases internos del backoffice.
 - `RadioOptionComponent`: radio inline.
 - `CardRadioComponent`: tarjeta seleccionable.
 - `HeroIconComponent`: icono PNG exportado o fallback CSS.
