@@ -1,0 +1,9 @@
+<button
+  class="card-radio"
+  [class.card-radio--selected]="selected()"
+  type="button"
+  (click)="picked.emit(value())"
+>
+  <span class="card-radio__dot" aria-hidden="true"></span>
+  <span>{{ label() }}</span>
+</button>

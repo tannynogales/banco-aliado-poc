@@ -1,0 +1,18 @@
+<section
+  class="device"
+  [class.device--dark]="theme() === 'dark'"
+  [style.min-height.px]="effectiveMinHeight()"
+>
+  @if (header() === 'stepper') {
+    <app-stepper-mobile [step]="step()" [label]="stepLabel()" />
+  } @else {
+    <header class="device__brand" [class.device__brand--dark]="header() === 'brand-dark'">
+      <app-brand-logo [tone]="headerTone()" />
+    </header>
+  }
+
+  <main class="device__body">
+    <ng-content select="[screen-content]" />
+    <ng-content select="[screen-actions]" />
+  </main>
+</section>

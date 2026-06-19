@@ -1,0 +1,40 @@
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--size-device-width);
+  height: var(--size-stepper-header);
+  padding: 8px 12px;
+  background: var(--color-white);
+  border-radius: 0 0 14px 14px;
+}
+
+.stepper__ring {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  background: conic-gradient(var(--color-red-aliado) 0 72deg, var(--color-red-soft) 72deg 360deg);
+  border-radius: 50%;
+}
+
+.stepper__ring span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--color-white);
+  border-radius: 50%;
+  color: var(--color-red-aliado);
+  font-size: var(--font-size-label-sm);
+  line-height: var(--line-height-label-sm);
+}
+
+.stepper p {
+  width: 287px;
+  margin: 0;
+  color: var(--color-gray-700);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}

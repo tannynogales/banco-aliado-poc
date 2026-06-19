@@ -1,0 +1,39 @@
+<div class="field" [formGroup]="form()">
+  <label class="field__label" [for]="controlName()">{{ label() }}</label>
+
+  @if (kind() === 'select') {
+    <div class="field__control field__control--select">
+      <select [id]="controlName()" [formControlName]="controlName()">
+        @if (placeholder()) {
+          <option value="">{{ placeholder() }}</option>
+        }
+        @for (option of options(); track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+  } @else if (kind() === 'phone') {
+    <div class="field__control field__control--phone">
+      <span class="field__flag" aria-hidden="true">🇵🇦</span>
+      <span class="field__caret" aria-hidden="true"></span>
+      <span class="field__prefix">+507</span>
+      <input [id]="controlName()" [formControlName]="controlName()" inputmode="tel" />
+    </div>
+  } @else if (kind() === 'textarea') {
+    <textarea
+      class="field__textarea"
+      [id]="controlName()"
+      [formControlName]="controlName()"
+      [placeholder]="placeholder()"
+      [readonly]="readonly()"
+    ></textarea>
+  } @else {
+    <input
+      class="field__control"
+      [id]="controlName()"
+      [formControlName]="controlName()"
+      [placeholder]="placeholder()"
+      [readonly]="readonly()"
+    />
+  }
+</div>

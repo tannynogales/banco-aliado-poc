@@ -1,0 +1,143 @@
+<div class="stage">
+  <app-mobile-shell
+    [theme]="screen().theme"
+    [header]="screen().header"
+    [minHeight]="screen().minHeight"
+    [step]="screen().step ?? '1/5'"
+    [stepLabel]="screen().stepLabel ?? 'Verificación de identidad'"
+  >
+    <form
+      screen-content
+      class="flow-content"
+      [class.flow-content--center]="screen().align === 'center'"
+      [class.flow-content--dark]="screen().theme === 'dark'"
+      [formGroup]="form"
+      [style.height.px]="screen().contentHeight"
+      [style.padding-top.px]="screen().contentTop ?? 32"
+      [style.gap.px]="screen().contentGap ?? 40"
+    >
+      @if (screen().loading; as loading) {
+        <app-loading-state [title]="loading.title" [description]="loading.description" />
+      } @else {
+        @if (screen().visual === 'digital-phone') {
+          <app-digital-hero />
+        }
+
+        @if (screen().hero; as hero) {
+          <app-hero-icon [asset]="hero.asset" [alt]="hero.alt" [size]="hero.size" />
+        }
+
+        @if (screen().heading) {
+          <app-text-block
+            [heading]="screen().heading ?? ''"
+            [description]="screen().description ?? ''"
+            [align]="screen().align ?? 'left'"
+            [tone]="screen().theme"
+            [gap]="screen().textGap ?? 16"
+            [variant]="screen().slug === 'welcome' ? 'hero' : 'default'"
+          />
+        }
+
+        @if (screen().radioGroup; as group) {
+          <fieldset
+            class="flow-radio-group"
+            [class.flow-radio-group--inline]="isInlineRadio(screen())"
+          >
+            <legend>{{ group.legend }}</legend>
+            <div class="flow-radio-group__options">
+              @for (option of group.options; track option.value) {
+                <label class="flow-radio">
+                  <input
+                    type="radio"
+                    [name]="screen().slug"
+                    [value]="option.value"
+                    [checked]="radioSelected(option)"
+                    (change)="pickRadio(option.value)"
+                  />
+                  <span aria-hidden="true"></span>
+                  {{ option.label }}
+                </label>
+              }
+            </div>
+          </fieldset>
+        }
+
+        @if (screen().details?.length) {
+          <div class="flow-details">
+            @for (detail of screen().details; track detail.label) {
+              <div class="flow-detail">
+                <span>{{ detail.label }}</span>
+                <strong>{{ detail.value }}</strong>
+              </div>
+            }
+          </div>
+        }
+
+        @if (screen().fields?.length) {
+          <div class="flow-fields" [style.gap.px]="screen().fieldGap ?? 16">
+            @for (field of screen().fields; track field.controlName) {
+              <app-form-field
+                [form]="form"
+                [controlName]="field.controlName"
+                [label]="field.label"
+                [kind]="field.kind"
+                [placeholder]="field.placeholder ?? ''"
+                [options]="field.options ?? []"
+                [readonly]="field.readonly ?? false"
+              />
+            }
+          </div>
+        }
+
+        @if (screen().cards?.length) {
+          <div class="flow-cards">
+            @for (card of screen().cards; track card.value) {
+              <app-card-radio
+                [label]="card.label"
+                [value]="card.value"
+                [selected]="cardSelected(card.value)"
+                (picked)="pickCard($event)"
+              />
+            }
+          </div>
+        }
+
+        @if (screen().instructions?.length) {
+          <div class="flow-instructions" [style.width.px]="instructionWidth(screen())">
+            @for (instruction of screen().instructions; track instruction.text) {
+              <div class="flow-instruction">
+                <span
+                  class="flow-instruction__icon"
+                  [class.flow-instruction__icon--eye]="instruction.icon === 'eye'"
+                  [class.flow-instruction__icon--sun]="instruction.icon === 'sun'"
+                  [class.flow-instruction__icon--bullet]="instruction.icon === 'bullet'"
+                  aria-hidden="true"
+                ></span>
+                <p>{{ instruction.text }}</p>
+              </div>
+            }
+          </div>
+        }
+      }
+    </form>
+
+    @if (screen().actions?.length) {
+      <div
+        screen-actions
+        class="flow-actions"
+        [style.height.px]="screen().actionsHeight ?? 96"
+        [style.padding-top.px]="screen().actionPaddingTop ?? 24"
+      >
+        @for (action of screen().actions; track action.label) {
+          <div class="flow-actions__button" [class.flow-actions__button--compact]="screen().actionWidth === 'compact'">
+            <app-primary-button
+              [label]="action.label"
+              [variant]="action.variant ?? 'primary'"
+              (pressed)="go(action)"
+            />
+          </div>
+        }
+      </div>
+    }
+  </app-mobile-shell>
+</div>

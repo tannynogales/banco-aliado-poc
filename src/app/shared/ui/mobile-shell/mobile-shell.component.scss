@@ -1,0 +1,34 @@
+.device {
+  width: var(--size-device-width);
+  min-height: var(--size-device-height);
+  overflow: hidden;
+  background: var(--color-page);
+  color: var(--color-navy-900);
+  box-shadow: 0 20px 60px #11182724;
+}
+
+.device--dark {
+  background: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.device__brand {
+  display: grid;
+  place-items: center;
+  width: var(--size-device-width);
+  height: var(--size-brand-header);
+  padding: 12px;
+  background: var(--color-white);
+  border-radius: 0 0 14px 14px;
+}
+
+.device__brand--dark {
+  background: var(--color-navy-900);
+  border-radius: 0;
+}
+
+.device__body {
+  display: flex;
+  flex-direction: column;
+  width: var(--size-device-width);
+}

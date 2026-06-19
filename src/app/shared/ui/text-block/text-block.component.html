@@ -1,0 +1,12 @@
+<div
+  class="text-block"
+  [class.text-block--center]="align() === 'center'"
+  [class.text-block--dark]="tone() === 'dark'"
+  [class.text-block--hero]="variant() === 'hero'"
+  [style.gap.px]="gap()"
+>
+  <h1>{{ heading() }}</h1>
+  @if (description()) {
+    <p>{{ description() }}</p>
+  }
+</div>

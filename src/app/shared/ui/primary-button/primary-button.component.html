@@ -1,0 +1,10 @@
+<button
+  class="button"
+  [class.button--light]="variant() === 'light'"
+  [class.button--inverse-outline]="variant() === 'inverse-outline'"
+  [disabled]="disabled()"
+  type="button"
+  (click)="pressed.emit()"
+>
+  {{ label() }}
+</button>
